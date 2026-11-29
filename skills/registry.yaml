@@ -49,7 +49,9 @@ routing:
       tier: propose
     - skill: roadmap-status
       tier: propose
-    - skill: readme-architect
+    - skill: product-readme
+      tier: propose
+    - skill: product-release-notes
       tier: propose
     - skill: notion-markdown-workspace-sync
       tier: ask
@@ -104,6 +106,7 @@ trigger_values:
   - task.release
   - task.documentation
   - task.readme_authoring
+  - task.release_notes_authoring
   - task.contributor_attribution
   - task.skill_authoring
   - task.change_impact
@@ -360,7 +363,7 @@ skills:
     related:
       - feature-development
       - project-audit
-      - readme-architect
+      - product-readme
     invocation:
       - model
     triggers:
@@ -406,15 +409,15 @@ skills:
       - codebase-explorer
       - figma-to-code
       - project-state-change-adoption
-      - readme-architect
+      - product-readme
     invocation:
       - user
       - model
     triggers:
       any:
         - task.project_knowledge
-  - name: readme-architect
-    path: skills/readme-architect/SKILL.md
+  - name: product-readme
+    path: skills/product-readme/SKILL.md
     category: project-context
     status: experimental
     inputs:
@@ -425,7 +428,8 @@ skills:
       - project-fit README architecture or audit
       - verified README content when editing is requested
       - selected verified entry-point badges when they improve first-scan orientation
-      - first-visit, synchronization, and media-accessibility audit findings
+      - first-visit, synchronization, media-accessibility, and image-privacy audit findings
+      - release/source distinctions and local rendering findings when applicable
       - README verification report and unresolved facts
     verification:
       produces:
@@ -441,18 +445,21 @@ skills:
     origin:
       type: local
       repository: Elguajo/Agents-DevKits
-    owns: adaptive root README architecture, authoring, auditing, and synchronization grounded in repository evidence
-    use_when: a project README must be created, structurally rewritten, audited, or synchronized with an existing repository and project context
-    produces: a project-fit README or README audit with verified commands, links, claims, entry-point badges, accessible media, synchronization triggers, and section choices
+    owns: repository README presentation, onboarding, auditing, and synchronization grounded in current project evidence
+    use_when: a repository README needs creation, substantial editorial restructuring as a product entry point, README-specific audit, or synchronization with the current project
+    produces: a project-fit README or audit with a first-use path, verified commands and release claims, useful badges, privacy-checked accessible media, documentation routes, and observed verification
     non_goals:
       - one-line README typo, spelling, badge, or link fixes
+      - isolated image-path fixes or README translation alone
       - general project documentation, AGENTS.md, CONTRIBUTING.md, SECURITY.md, API reference, or docs-site authoring
       - changing product behavior or source code to make README claims true
+      - landing-page implementation, application UI design, security remediation, or reusable artifact-template packaging
     handoff_to:
       - codebase-explorer
       - project-knowledge
     related:
       - project-audit
+      - product-release-notes
     invocation:
       - user
       - model
@@ -1509,6 +1516,7 @@ skills:
       - redoing architecture
       - redesigning UI
       - claiming unavailable checks passed
+      - editorial release notes and upgrade communication, which belong to product-release-notes
     handoff_to: []
     related:
       - testing
@@ -1524,12 +1532,62 @@ skills:
       - api-integration-review
       - quality-constraints
       - deprecation-lifecycle
+      - product-release-notes
     invocation:
       - user
       - model
     triggers:
       any:
         - task.release
+  - name: product-release-notes
+    path: skills/product-release-notes/SKILL.md
+    category: review-release
+    status: experimental
+    inputs:
+      - target version, channel, exact source, and previous published baseline
+      - source changes, existing notes, changelog, and verification evidence
+      - publication metadata, assets, and explicit publication scope when available
+    outputs:
+      - version-specific release narrative and user benefits
+      - verified upgrade guidance, compatibility changes, and known limitations
+      - notes verification report and explicit publication outcome
+    verification:
+      produces:
+        - configuration
+        - expert-review
+    capabilities:
+      required:
+        - repository
+      preferred:
+        - shell
+        - github
+      optional:
+        - browser
+    references: []
+    origin:
+      type: local
+      repository: Elguajo/Agents-DevKits
+    owns: editorial release narrative and user upgrade communication for a specific software version
+    use_when: a specific version needs release notes, a release announcement, a GitHub release description, or a substantial editorial rewrite of those notes
+    produces: source-grounded release notes with user outcomes, upgrade actions, compatibility and known limits, verified links, observed checks, and explicit publication status
+    non_goals:
+      - product overview and onboarding, which belong to product-readme
+      - final ship/no-ship verification, which belongs to release-check
+      - migration design or execution, which belongs to data-migration
+      - routine changelog maintenance, isolated typo or link fixes, or translation alone
+      - product fixes, package building or signing, deployment, or release-pipeline execution
+      - publishing releases, changing assets, or moving tags without explicit authorization
+    handoff_to:
+      - product-readme
+      - release-check
+      - data-migration
+    related: []
+    invocation:
+      - user
+      - model
+    triggers:
+      any:
+        - task.release_notes_authoring
   - name: credit-codex-contributor
     path: skills/credit-codex-contributor/SKILL.md
     category: utility
@@ -2490,6 +2548,7 @@ skills:
       - data-storage-review
       - reliability-review
       - deprecation-lifecycle
+      - product-release-notes
     invocation:
       - model
     triggers:
@@ -2657,7 +2716,7 @@ skills:
       - implementing broad fixes during discovery
     handoff_to:
       - codebase-explorer
-      - readme-architect
+      - product-readme
       - solution-architecture
       - code-review
       - security-review

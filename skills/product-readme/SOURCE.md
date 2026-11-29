@@ -2,9 +2,12 @@
 
 - Origin: local
 - Repository: Elguajo/Agents-DevKits
-- Skill: readme-architect
+- Skill: product-readme
 - Retrieved / authored: 2026-09-30
-- External prompt text copied: no
+- Adapted: 2026-11-01
+- Additional source: user-supplied personal `product-readme/SKILL.md`
+- Source inspected: 2026-11-01
+- License / provenance: local author material supplied by the repository owner for adaptation; repository-original material follows the root MIT license. No third-party prompt or repository text was imported in this update.
 
 ## Research basis
 
@@ -30,4 +33,18 @@ synchronization triggers, and accessible evidence-bearing media rules. A GIF
 or screenshot is chosen only when it demonstrates a project workflow, state,
 or result better than prose.
 
-No external repository's README or prompt text is copied as a template.
+## Product README update
+
+Renamed the existing `readme-architect` owner to `product-readme`; this is an
+update of one responsibility, not a second README skill. The supplied personal
+skill provides the product-entry-point workflow, information-density guidance,
+release/source distinction, image privacy and freshness checks, compact media
+galleries, and local wide/narrow render verification.
+
+Retained the library owner's CREATE, REBUILD, SYNC, and AUDIT modes,
+project-adaptive coverage, evidence map, localization boundaries, synchronization
+triggers, and handoffs. Added library-required scope, rules, and output sections.
+Registry consumers, documentation, routing scenarios, and runtime checks use
+the new name. Status remains experimental with PROPOSE routing.
+
+No external repository's README is copied as a template.

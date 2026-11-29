@@ -38,6 +38,8 @@ backup_root="${HOME}/.agent-skills-backups/$(date +%Y%m%d-%H%M%S)-$$"
 copy_python_command=""
 
 relocate_copy() {
+  local helper="$repo_root/scripts/relocate_skill_links.py"
+  local source="$source_skill" target="$target_skill"
   if [[ -z "$copy_python_command" ]]; then
     local candidate
     for candidate in python3 python; do
@@ -51,7 +53,31 @@ relocate_copy() {
       return 1
     fi
   fi
-  "$copy_python_command" "$repo_root/scripts/relocate_skill_links.py" "$source_skill" "$target_skill"
+  if [[ "$use_windows_junctions" == true ]]; then
+    helper="$(cygpath -am "$helper")"
+    source="$(cygpath -am "$source")"
+    target="$(cygpath -am "$target")"
+  fi
+  "$copy_python_command" "$helper" "$source" "$target"
+}
+
+use_windows_junctions=false
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) use_windows_junctions=true ;;
+esac
+
+create_skill_link() {
+  local source="$1" target="$2"
+  if [[ "$use_windows_junctions" == true ]]; then
+    local windows_source windows_target
+    windows_source="$(cygpath -aw "$source")" || return
+    windows_target="$(cygpath -aw "$target")" || return
+    # Pass quoted paths through the environment to keep cmd's argument parsing literal.
+    MSYS2_ARG_CONV_EXCL='*' ADK_JUNCTION_SOURCE="\"$windows_source\"" ADK_JUNCTION_TARGET="\"$windows_target\"" \
+      cmd.exe /d /v:off /c mklink /j %ADK_JUNCTION_TARGET% %ADK_JUNCTION_SOURCE% >/dev/null
+  else
+    ln -s "$source" "$target"
+  fi
 }
 
 for target_root in "${HOME}/.codex/skills" "${HOME}/.claude/skills"; do
@@ -63,7 +89,7 @@ for target_root in "${HOME}/.codex/skills" "${HOME}/.claude/skills"; do
   fi
   mkdir -p "$target_root"
 
-  # Remove only broken symlinks previously managed by this repository.
+  # Remove only broken links previously managed by this repository.
   # This makes skill renames safe without touching unrelated local skills.
   for existing_link in "$target_root"/*; do
     [[ -L "$existing_link" ]] || continue
@@ -121,8 +147,8 @@ for target_root in "${HOME}/.codex/skills" "${HOME}/.claude/skills"; do
       copied_count=$((copied_count + 1))
       echo "Copied Codex skill: $runtime/$skill_name"
     else
-      # Git Bash may silently implement ln -s by copying. Inspect its result.
-      if ln -s "$source_skill" "$target_skill"; then
+      # Count a link only when the filesystem exposes it as one.
+      if create_skill_link "$source_skill" "$target_skill"; then
         if [[ -L "$target_skill" ]]; then
           linked_count=$((linked_count + 1))
           echo "Linked: $runtime/$skill_name"
@@ -133,7 +159,7 @@ for target_root in "${HOME}/.codex/skills" "${HOME}/.claude/skills"; do
       fi
       relocate_copy
       copied_count=$((copied_count + 1))
-      echo "Copied (native symlinks unavailable): $runtime/$skill_name"
+      echo "Copied (directory links unavailable): $runtime/$skill_name"
     fi
   done
 done

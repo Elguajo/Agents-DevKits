@@ -6,8 +6,9 @@ This guide covers the native PowerShell DevKit entry point:
 .\devkit\setup.ps1 bootstrap --profile base --profile web --profile ai
 ```
 
-It is separate from the repository skill installer, `./bootstrap.sh`, which
-uses Git Bash on Windows and creates links for Codex and Claude skills.
+The repository skill installer, `./bootstrap.sh`, runs in Git Bash and uses
+Windows directory junctions for linked Codex and Claude skills. The
+`doctor` check below tests the Windows symbolic link API independently.
 
 ## First-run validation
 

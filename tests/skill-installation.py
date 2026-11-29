@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Exercise installation with and without native symlink support."""
+"""Exercise linked and copied skill installation."""
 
 from pathlib import Path
 import os
 import shutil
+import stat
 import subprocess
 import tempfile
 import unittest
@@ -18,7 +19,7 @@ class InstallationTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory(prefix="agents-devkits installer ")
         self.addCleanup(self.temporary.cleanup)
         self.directory = Path(self.temporary.name)
-        self.repo = self.directory / "repo with spaces"
+        self.repo = self.directory / "repo [test] & % ! with spaces"
         self.home = self.directory / "home with spaces"
         self.repo.mkdir()
         (self.repo / "scripts").mkdir()
@@ -60,6 +61,8 @@ class InstallationTests(unittest.TestCase):
     def assert_copy(self, agent: str = "codex") -> None:
         target = self.home / f".{agent}/skills/demo"
         self.assertFalse(target.is_symlink())
+        if os.name == "nt":
+            self.assertNotEqual(target.lstat().st_reparse_tag, stat.IO_REPARSE_TAG_MOUNT_POINT)
         content = (target / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn(f"[Guide](<{(self.repo / 'docs/guide.md').resolve().as_posix()}#section>)", content)
         self.assertIn("[Local](references/local.md)", content)
@@ -67,6 +70,7 @@ class InstallationTests(unittest.TestCase):
         self.assertIn("[Anchor](#section)", content)
         self.assertEqual((self.source / "SKILL.md").read_text(encoding="utf-8"), self.original)
 
+    @unittest.skipIf(os.name == "nt", "Windows creates junctions without ln")
     def test_silent_ln_copy_is_reported_and_relocated(self) -> None:
         self.fake_command("ln", 'cp -a "$2" "$3"')
         output = self.install()
@@ -75,7 +79,7 @@ class InstallationTests(unittest.TestCase):
         self.assert_copy("claude")
 
     def test_link_failure_falls_back_to_a_usable_copy(self) -> None:
-        self.fake_command("ln", "exit 1")
+        self.fake_command("cmd.exe" if os.name == "nt" else "ln", "exit 1")
         output = self.install()
         self.assertIn("linked=0 copied=2", output)
         self.assert_copy()
@@ -126,21 +130,25 @@ class InstallationTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse(self.home.exists())
 
-    def test_native_links_remain_idempotent_when_available(self) -> None:
-        try:
-            (self.directory / "probe").symlink_to(self.source, target_is_directory=True)
-        except OSError:
-            self.skipTest("Native symlink creation is unavailable to this process")
-        self.environment["MSYS"] = "winsymlinks:nativestrict"
+    def assert_native_link(self, agent: str) -> None:
+        target = self.home / f".{agent}/skills/demo"
+        if os.name == "nt":
+            self.assertEqual(target.lstat().st_reparse_tag, stat.IO_REPARSE_TAG_MOUNT_POINT)
+        else:
+            self.assertTrue(target.is_symlink())
+        self.assertEqual((target / "SKILL.md").read_text(encoding="utf-8"), self.original)
+
+    def test_native_links_are_readable_and_remain_idempotent(self) -> None:
         output = self.install()
         self.assertIn("linked=2 copied=0", output)
-        self.assertTrue((self.home / ".codex/skills/demo").is_symlink())
+        self.assert_native_link("codex")
+        self.assert_native_link("claude")
         output = self.install()
         self.assertIn("already-linked=2", output)
         output = self.install("--copy-codex", "--agent", "codex")
         self.assertIn("migrated=1", output)
         self.assert_copy()
-        self.assertTrue((self.home / ".claude/skills/demo").is_symlink())
+        self.assert_native_link("claude")
 
 
 if __name__ == "__main__":

@@ -110,18 +110,18 @@ Concern:
 [design system / API / data model / project convention / other]
 ```
 
-### `readme-architect`
+### `product-readme`
 
 ```text
-$readme-architect
+$product-readme
 
-Inspect this repository and create the root README that best fits the actual
-project. Determine the audience, primary onboarding path, documentation
-boundaries, and useful sections from repository evidence rather than a fixed
-template. Consider a compact row of verified badges only when it improves the
-opening scan. Verify commands, paths, links, badge claims, and other claims
-before finalizing. Use a GIF or screenshots only when they prove a real
-workflow or outcome, and provide a useful text alternative.
+Rework this repository's README as a polished product entry point. Establish
+the audience and actual project capabilities, explain the use case, and lead
+to a first useful result. Preserve useful project-specific material and choose
+sections from evidence rather than a fixed template. Verify commands, links,
+release claims, and useful badges. Inspect screenshots for private data and
+freshness, link deeper documentation, and check wide/narrow rendering when
+tools permit. Report only observed checks.
 ```
 
 ### `roadmap-status`
@@ -609,6 +609,19 @@ Use only checks that were actually performed, identify release-blocking risks an
 
 Release scope:
 [version / branch / feature set]
+```
+
+### `product-release-notes`
+
+```text
+$product-release-notes
+
+Prepare release notes for the current version. Verify the exact source,
+channel, previous published baseline, and assets before making claims.
+Explain user benefits, upgrade actions, compatibility changes, and known
+limits. Keep verification concise and attributable. Check links in both
+repository and release-page contexts; inspect wide/narrow rendering when
+possible. Report the file, observed checks, and publication status.
 ```
 
 ### `concurrency-review`

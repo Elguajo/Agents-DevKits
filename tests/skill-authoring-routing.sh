@@ -12,11 +12,11 @@ grep -Fq 'Use before creating, adding, changing, retiring, removing, or turning 
 
 echo "==> consumer diagnostic routing excludes skill-authoring"
 route="$(python3 "$repo_root/scripts/platform.py" route --registry "$repo_root/skills/registry.yaml" --capabilities "$repo_root/capabilities/registry.yaml" --repo-root "$repo_root" --fact task.skill_authoring)"
-python3 - "$route" <<'PY'
+ADK_TEST_ROUTE="$route" python3 - <<'PY'
 import json
-import sys
+import os
 
-result = json.loads(sys.argv[1])
+result = json.loads(os.environ["ADK_TEST_ROUTE"])
 assert result["skills"] == [], result
 PY
 
@@ -28,10 +28,10 @@ grep -Fq 'Reconcile a new audit, specification, implementation plan, or substant
 
 echo "==> consumer diagnostic routing excludes PCK change adoption"
 route="$(python3 "$repo_root/scripts/platform.py" route --registry "$repo_root/skills/registry.yaml" --capabilities "$repo_root/capabilities/registry.yaml" --repo-root "$repo_root" --fact task.progressive_context_change_adoption)"
-python3 - "$route" <<'PY'
+ADK_TEST_ROUTE="$route" python3 - <<'PY'
 import json
-import sys
+import os
 
-result = json.loads(sys.argv[1])
+result = json.loads(os.environ["ADK_TEST_ROUTE"])
 assert result["skills"] == [], result
 PY

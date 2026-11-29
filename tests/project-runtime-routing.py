@@ -72,11 +72,42 @@ for task in (
     "audit the README and propose the right structure for this repo",
     "sync the README with the current repository",
     "rewrite the README based on how the project actually works",
+    "rewrite the README as a polished product entry point",
     "создай README на основе этого репозитория и проекта",
+    "Переработай README этого проекта",
     "перепиши README с учетом текущей структуры проекта",
     "проведи аудит README и синхронизируй его с репозиторием",
 ):
-    require(task, "readme-architect")
+    require(task, "product-readme")
+
+for task in (
+    "write release notes for version 2.0",
+    "prepare the release notes for the current version",
+    "rewrite the GitHub release description",
+    "draft a release announcement for v1.2",
+    "Подготовь release notes текущей версии",
+    "подготовь заметки к релизу 2.0",
+    "переработай описание релиза",
+):
+    require(task, "product-release-notes")
+    forbid(task, "release-check", "Editorial release notes alone must not select readiness verification")
+    forbid(task, "product-readme", "Release notes must not select README onboarding")
+
+require("write release notes and check release readiness", "product-release-notes", "release-check")
+
+for task in (
+    "are we ready to ship this release",
+    "create a README based on this repository",
+    "maintain the chronological changelog",
+    "add an entry to CHANGELOG.md",
+    "fix a typo in release notes",
+    "fix the broken link in release notes",
+    "translate release notes into Russian",
+    "build and sign release packages",
+    "publish the release and upload assets",
+    "исправь опечатку в release notes",
+):
+    forbid(task, "product-release-notes", "Non-editorial or isolated work must not select the release-notes owner")
 
 for task, owner, message in (
     ("add a trace id to every outbound request", "privacy-review", "A diagnostic identifier alone must not select the privacy owner"),
@@ -106,13 +137,15 @@ for task, owner, message in (
     ("replace one badge in README", "__any__", "An isolated README badge change must stay direct"),
     ("fix the screenshot path in README", "__any__", "An isolated README image repair must stay direct"),
     ("fix the broken link in README", "__any__", "An isolated README link repair must stay direct"),
-    ("correct spelling in README", "readme-architect", "An isolated README spelling fix must stay direct"),
-    ("change one sentence in README", "readme-architect", "An isolated README wording fix must stay direct"),
-    ("write API documentation", "readme-architect", "API documentation is outside README ownership"),
-    ("update CONTRIBUTING.md", "readme-architect", "Contributor documentation is outside README ownership"),
-    ("create AGENTS.md", "readme-architect", "Agent instructions are outside README ownership"),
-    ("исправь опечатку в README", "readme-architect", "An isolated Russian README typo request must stay direct"),
-    ("исправь одну ссылку в README", "readme-architect", "An isolated Russian README link repair must stay direct"),
+    ("correct spelling in README", "product-readme", "An isolated README spelling fix must stay direct"),
+    ("change one sentence in README", "product-readme", "An isolated README wording fix must stay direct"),
+    ("write API documentation", "product-readme", "API documentation is outside README ownership"),
+    ("update CONTRIBUTING.md", "product-readme", "Contributor documentation is outside README ownership"),
+    ("create AGENTS.md", "product-readme", "Agent instructions are outside README ownership"),
+    ("translate README into Russian", "product-readme", "README translation alone must stay direct"),
+    ("build a product landing page", "product-readme", "Landing-page implementation is outside README ownership"),
+    ("исправь опечатку в README", "product-readme", "An isolated Russian README typo request must stay direct"),
+    ("исправь одну ссылку в README", "product-readme", "An isolated Russian README link repair must stay direct"),
     ("audit the technical health of this whole repository", "project-audit", "Project audits must require an explicit user request"),
     ("audit the technical health of this whole repository", "interdisciplinary-project-audit", "Project audits must require an explicit user request"),
     ("what am i not thinking about as the product owner", "project-audit", "Project audits must require an explicit user request"),
@@ -125,7 +158,7 @@ for task, owner, message in (
         forbid(task, owner, message)
 
 owners = {
-    "readme-architect": "create a README based on this repository and project",
+    "product-readme": "create a README based on this repository and project",
     "debugging": "there is a bug on the settings page, find the root cause",
     "testing": "add regression coverage for the parser",
     "playwright-testing": "verify the checkout flow end-to-end in a real browser",
@@ -175,6 +208,7 @@ owners = {
     "performance-review": "the dashboard is slow, check the bundle size",
     "code-review": "run a multi-model code review on this completed diff",
     "release-check": "are we ready to ship this release",
+    "product-release-notes": "write release notes for version 2.0",
     "verification-harness": "create a verification harness and verification feature map for the real surface",
 }
 

@@ -54,12 +54,13 @@ Project instructions, task-specific source of truth, and an explicit user reques
 
 | Skill | Use when |
 | --- | --- |
-| `readme-architect` | a project README must be created, structurally rewritten, audited, or synchronized with an existing repository and project context |
+| `product-readme` | a repository README needs creation, substantial editorial restructuring as a product entry point, README-specific audit, or synchronization with the current project |
 | `roadmap-status` | the user asks for roadmap status, completed work, current work, or remaining work as a checkbox list, basic summary, or detailed project map |
 | `project-state-change-adoption` | an established non-Progressive-Context project receives an audit, specification, implementation plan, architecture review, or substantial change request that must be reconciled into declared durable state without implementation |
 | `feature-development` | a feature benefits from definition, exploration, architecture, implementation, verification, and review, or an approved implementation plan needs bounded execution handoffs |
 | `exploratory-qa-audit` | a runnable product should be explored for unknown bugs, edge-case failures, broken state transitions, or runtime failures rather than checked against a predefined test case |
 | `ux-usability-audit` | a real website or application must be reviewed or improved as a human user would experience it, beyond visual fidelity and functional correctness |
+| `product-release-notes` | a specific version needs release notes, a release announcement, a GitHub release description, or a substantial editorial rewrite of those notes |
 | `apple-quality-interface-refinement` | an existing interface already has product and design direction but feels unfinished, inconsistent, visually weak, static, or less polished than intended, especially when Apple-level clarity, restraint, or craft is requested |
 | `change-impact-analysis` | a shared API, schema, persisted identifier, event contract, or core component is about to change and its consumers are unclear |
 | `data-storage-review` | durable application data needs review of source of truth, growth, retention, integrity, or recovery |

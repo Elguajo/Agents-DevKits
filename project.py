@@ -629,7 +629,7 @@ PROJECT_STATE_CHANGE_ADOPTION_PHRASES = (
 # retain the existing direct-documentation route.
 README_AUTHORING_ACTION = re.compile(
     r"\b(?:create|write|generate|rewrite|rebuild|redesign|audit|sync|synchronize|structure|"
-    r"создай|напиши|сгенерируй|перепиши|переделай|синхронизируй)\s+"
+    r"создай|напиши|сгенерируй|перепиши|переработай|переделай|синхронизируй)\s+"
     r"(?:(?:a|the|this|root|project|current|existing|этот|корневой)\s+){0,2}readme\b"
 )
 README_AUTHORING_PHRASES = (
@@ -647,6 +647,16 @@ README_AUTHORING_PHRASES = (
     "обнови readme по проекту",
     "readme по репозиторию",
     "readme на основе репозитория",
+)
+
+# Match editorial actions next to the artifact so changelog upkeep, release
+# readiness, and isolated prose repairs do not select the release-notes owner.
+RELEASE_NOTES_AUTHORING_ACTION = re.compile(
+    r"\b(?:create|write|prepare|draft|rewrite|rework|"
+    r"создай|напиши|подготовь|перепиши|переработай)\s+"
+    r"(?:(?:a|the|this|current|existing|github|эти|текущие)\s+){0,2}"
+    r"(?:release notes|release announcement|release description|"
+    r"заметки к релизу|описание релиза|анонс релиза)\b"
 )
 
 
@@ -1052,6 +1062,9 @@ def task_facts(task: str, changed: list[str], risks: list[str]) -> set[str]:
         facts.add("task.documentation")
     if README_AUTHORING_ACTION.search(text) or mentions(text, *README_AUTHORING_PHRASES):
         facts.add("task.readme_authoring")
+    if RELEASE_NOTES_AUTHORING_ACTION.search(text):
+        facts.add("task.documentation")
+        facts.add("task.release_notes_authoring")
     if not auth_is_excluded and (
         auth_is_mentioned or mentions(text, "permission", "secret", "payment")
     ):

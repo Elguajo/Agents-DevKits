@@ -83,9 +83,9 @@ cd Agents-DevKits
 ./bootstrap.sh
 ```
 
-Keep this clone in a permanent location after installation. By default, the installer creates absolute symbolic links to it. Copied skills also retain references to documentation and licenses in this clone.
+Keep this clone in a permanent location after installation. Linked skills use absolute paths. Copied skills also retain references to documentation and licenses in this clone.
 
-On Windows, run the commands from Git Bash. If native symbolic links are unavailable, the installer uses ordinary directories and reports them as copies. Copy installation requires Python 3.10 or newer (`python3` or `python`); it does not require Developer Mode or an elevated shell.
+On Windows, run the installer from Git Bash. It creates directory junctions without Developer Mode or elevation. On macOS and Linux, it creates symbolic links. When a link cannot be created, it installs a copy. Copy installation requires Python 3.10 or newer (`python3` or `python`).
 
 `bootstrap.sh` validates that skills are present, then installs each one into both local agents by default, using links when available:
 
@@ -94,7 +94,7 @@ On Windows, run the commands from Git Bash. If native symbolic links are unavail
 | Codex Desktop | `~/.codex/skills/<skill-name>` |
 | Claude Code | `~/.claude/skills/<skill-name>` |
 
-If a Codex integration discovers files without following symbolic links, install regular Codex directories instead:
+If a Codex integration does not follow links, install regular Codex directories:
 
 ```bash
 ./bootstrap.sh --copy-codex
@@ -110,7 +110,7 @@ Existing skills are never overwritten. To deliberately replace an existing local
 ./bootstrap.sh --adopt
 ```
 
-The prior copy is moved to `~/.agent-skills-backups/`; nothing is deleted. The installer also removes only broken symlinks that were previously managed by this repository, so repository-managed skill renames do not touch unrelated local skills. Combine `--adopt` with `--copy-codex` to replace a Codex copy with the current repository version.
+The installer moves the prior copy to `~/.agent-skills-backups/` and cleans up broken links that point into this clone's skills directory. Combine `--adopt` with `--copy-codex` to replace a Codex copy with the current repository version.
 
 Restart Codex or Claude Code if either was already running when new skills were installed.
 
@@ -205,7 +205,7 @@ test -f "$HOME/.codex/skills/product-spec/SKILL.md"
 readlink "$HOME/.claude/skills/product-spec"
 ```
 
-To stop managing a linked skill, remove only its symlink with `unlink "$HOME/.codex/skills/<skill-name>"` or `unlink "$HOME/.claude/skills/<skill-name>"`. For a copied skill, remove that skill directory instead. If it was replaced with `--adopt`, restore the original folder from the timestamped path under `~/.agent-skills-backups/` after first removing the installed skill. The installer never deletes the adopted folder.
+To remove a linked skill, run `unlink "$HOME/.codex/skills/<skill-name>"` or `unlink "$HOME/.claude/skills/<skill-name>"` from Bash. To remove a copy, remove the installed skill directory. If the installer replaced a skill with `--adopt`, restore the original folder from the timestamped path under `~/.agent-skills-backups/` after removing the installed skill.
 
 ### Keep skills up to date
 
@@ -365,7 +365,7 @@ The long-term direction adds intelligent routing, tool-aware execution, evidence
 
 ## Included skills
 
-The library now has 64 skills: the original engineering workflow set plus a portable UX/UI extension for visual direction, tokens, components, UI implementation, design QA/review, Figma parity, migrations, prototyping, redesign, token builds, and UX writing. `project-knowledge` adds an opt-in, source-grounded project reference without turning local facts into a global skill. `affine-notion-graph-sync` turns a Notion page URL into a verified Edgeless Canvas in self-hosted AFFiNE while preserving existing state. `ux-research`, `information-architecture`, and `journey-mapping` are local adaptations of publicly documented methods, with source notes and no vendored framework catalogues. `exploratory-qa-audit` is an experimental owner for discovering unknown user-observable functional defects by actively exercising a runnable product, stopping at a reproduction and evidence so `debugging` keeps root cause and `playwright-testing` keeps deterministic regression. `ux-usability-audit` is an experimental owner for human-centered usability and interaction logic of a product that was actually exercised. `apple-quality-interface-refinement` is an experimental owner for the preservation-first craft pass on an interface whose direction already exists. `quality-constraints` owns the project quality contract and its anti-weakening guard; `adversarial-decision-review` owns a bounded fresh-context pre-implementation challenge; `source-driven-implementation` grounds version-sensitive choices in current authoritative sources; and `deprecation-lifecycle` retires non-persisted consumer surfaces without absorbing `data-migration`. `privacy-review` is an experimental owner for data minimization, flow, and retention, which `security-review` does not cover; `api-integration-review` is an experimental owner for the contract of an API the project does not control, while failure semantics stay with `reliability-review`. `skill-authoring` is a `user`-invocation maintenance capability for this repository's own library and is never selected inside a consuming project. The extension is adapted from `plugin87/ux-ui-agent-skills` under its declared MIT license; it does not bundle upstream assets, brand libraries, scripts, or provider configuration.
+The library now has 65 skills: the original engineering workflow set plus a portable UX/UI extension for visual direction, tokens, components, UI implementation, design QA/review, Figma parity, migrations, prototyping, redesign, token builds, and UX writing. `project-knowledge` adds an opt-in, source-grounded project reference without turning local facts into a global skill. `affine-notion-graph-sync` turns a Notion page URL into a verified Edgeless Canvas in self-hosted AFFiNE while preserving existing state. `ux-research`, `information-architecture`, and `journey-mapping` are local adaptations of publicly documented methods, with source notes and no vendored framework catalogues. `exploratory-qa-audit` is an experimental owner for discovering unknown user-observable functional defects by actively exercising a runnable product, stopping at a reproduction and evidence so `debugging` keeps root cause and `playwright-testing` keeps deterministic regression. `ux-usability-audit` is an experimental owner for human-centered usability and interaction logic of a product that was actually exercised. `apple-quality-interface-refinement` is an experimental owner for the preservation-first craft pass on an interface whose direction already exists. `quality-constraints` owns the project quality contract and its anti-weakening guard; `adversarial-decision-review` owns a bounded fresh-context pre-implementation challenge; `source-driven-implementation` grounds version-sensitive choices in current authoritative sources; and `deprecation-lifecycle` retires non-persisted consumer surfaces without absorbing `data-migration`. `privacy-review` is an experimental owner for data minimization, flow, and retention, which `security-review` does not cover; `api-integration-review` is an experimental owner for the contract of an API the project does not control, while failure semantics stay with `reliability-review`. `skill-authoring` is a `user`-invocation maintenance capability for this repository's own library and is never selected inside a consuming project. The extension is adapted from `plugin87/ux-ui-agent-skills` under its declared MIT license; it does not bundle upstream assets, brand libraries, scripts, or provider configuration.
 
 Use [`SKILLS.md`](SKILLS.md) to choose a skill: it is the complete human-readable catalog, including ownership, trigger conditions, provenance, and handoffs. Use the generated [`docs/ROUTING.md`](docs/ROUTING.md) for a compact `AUTO` / `PROPOSE` / `ASK` selection index, and [`skills/registry.yaml`](skills/registry.yaml) for authoritative machine-readable routing metadata. Each `skills/<skill>/SKILL.md` is authoritative for execution instructions.
 
@@ -448,6 +448,7 @@ This is a practical quick-start shortlist, not a universal quality ranking. Thes
 | Review & release | [`code-review`](skills/code-review/SKILL.md) | a completed change needs independent engineering review |
 | Review & release | [`security-review`](skills/security-review/SKILL.md) | a change touches auth, authorization, secrets, untrusted input, uploads, permissions, sensitive APIs, or other security-relevant surfaces |
 | Review & release | [`release-check`](skills/release-check/SKILL.md) | implementation and focused reviews are complete and a change may be ready to merge, deploy, or release |
+| Review & release | [`product-release-notes`](skills/product-release-notes/SKILL.md) | a specific version needs source-grounded release notes, a release announcement, or a substantial editorial rewrite with user upgrade guidance |
 | Review & release | [`reliability-review`](skills/reliability-review/SKILL.md) | a networked, persistent, transactional, background, or multi-step workflow must survive timeouts, restarts, duplicates, or partial failure |
 | Review & release | [`observability-review`](skills/observability-review/SKILL.md) | important failures, background jobs, integrations, or async workflows are hard to reproduce or explain |
 | Review & release | [`privacy-review`](skills/privacy-review/SKILL.md) | a change collects, derives, shares, or retains personal, behavioral, or otherwise sensitive data, including telemetry and third-party analytics |
@@ -461,7 +462,7 @@ This is a practical quick-start shortlist, not a universal quality ranking. Thes
 | Project context | [`notion-markdown-workspace-sync`](skills/notion-markdown-workspace-sync/SKILL.md) | editable Markdown documents need a safely synchronized Notion workspace |
 | Project context | [`roadmap-status`](skills/roadmap-status/SKILL.md) | the user asks for a verified checkbox view of an existing roadmap |
 | Testing & QA | [`verification-harness`](skills/verification-harness/SKILL.md) | a project needs a repeatable way to launch, drive, observe, isolate, and clean up real behavior |
-| Utility | [`readme-architect`](skills/readme-architect/SKILL.md) | the root README needs substantial creation, restructuring, auditing, or synchronization |
+| Utility | [`product-readme`](skills/product-readme/SKILL.md) | the root README needs substantial creation, restructuring, auditing, or synchronization |
 | Utility | [`skill-authoring`](skills/skill-authoring/SKILL.md) | a capability is proposed for this repository's skill library, or an existing skill's ownership, triggers, status, references, or handoffs must change |
 | Utility | [`credit-codex-contributor`](skills/credit-codex-contributor/SKILL.md) | the user explicitly requests Codex contributor attribution |
 
@@ -498,9 +499,9 @@ Agents-DevKits/skills/<skill>/SKILL.md
                  └── ~/.claude/skills/<skill>  → Claude Code
 ```
 
-The installer creates absolute symbolic links when available, so updating this checkout updates linked skills. Without native symlink support it installs copies and reports `copied` instead of `linked`. `--copy-codex` explicitly requests copies for Codex integrations that do not follow links.
+Both agents see updates to linked skills when the local clone changes. The installer reports copies as `copied`. Refresh Codex skill copies by rerunning the installer with `--copy-codex --adopt`.
 
-Do not move or delete the clone while you want to use its installed skills. If you need to relocate it, remove the existing skill symlinks first, then run `./bootstrap.sh` from the new location.
+To relocate the clone, remove the existing skill links first, then run `./bootstrap.sh` from the new location.
 
 ## Use and adopt skills
 
@@ -544,7 +545,7 @@ Then install it locally:
 
 ## Safety and provenance
 
-- `bootstrap.sh` creates links when available, otherwise copies (or explicitly copies Codex skills with `--copy-codex`), and removes only stale broken symlinks previously managed by this repository. Copies resolve external Markdown references to this checkout. It does not install packages, change global Git settings, or execute a skill's bundled scripts.
+- `bootstrap.sh` links skills when available, falls back to copies, and removes stale broken links that point into this clone's skills directory. Copies resolve external Markdown references to this checkout. Installing skills requires a deliberate local command.
 - Git does not run the installer automatically during `clone`; installation is a deliberate local action.
 - Review third-party instructions and scripts before adding them. Keep provider API keys, tokens, and private context out of this repository.
 - Imported and adapted skills carry `SOURCE.md` provenance. The UX/UI extension's pinned upstream revision and MIT declaration are recorded in [`third_party/plugin87-ux-ui-agent-skills/`](third_party/plugin87-ux-ui-agent-skills/); no upstream provider configuration or credentials are copied.

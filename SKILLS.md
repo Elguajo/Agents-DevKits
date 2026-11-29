@@ -32,7 +32,7 @@ For machine-readable metadata, see [`skills/registry.yaml`](skills/registry.yaml
 | `journey-mapping` | Evidence-aware experience and service maps | local adaptation | `ux-research`, `product-spec` |
 | `codebase-explorer` | Understanding existing implementation and constraints | local | `solution-architecture`, `debugging` |
 | `project-knowledge` | Source-grounded project-specific factual references | local | `design-system`, `solution-architecture` |
-| `readme-architect` | Adaptive root README architecture, authoring, audit, and sync | local (experimental) | `codebase-explorer`, `project-knowledge` |
+| `product-readme` | Product README presentation, onboarding, audit, and sync | local (experimental) | `codebase-explorer`, `project-knowledge` |
 | `roadmap-status` | Evidence-backed basic or detailed checkbox presentation of roadmap state | local (experimental) | `project-knowledge`, `project-audit` |
 | `progressive-context-change-adoption` | Reconcile new evidence into an active PCK project's canonical state | local (experimental) | `project-audit`, `solution-architecture` |
 | `project-state-change-adoption` | Reconcile new evidence into a non-PCK project's declared planning state | local (experimental) | `project-audit`, `solution-architecture` |
@@ -79,6 +79,7 @@ For machine-readable metadata, see [`skills/registry.yaml`](skills/registry.yaml
 | `privacy-review` | Personal-data minimization, flow, and retention | local (experimental) | `security-review`, `data-storage-review` |
 | `api-integration-review` | Consumed contract of an API the project does not control | local (experimental) | `reliability-review`, `security-review` |
 | `release-check` | Final evidence-based ship/no-ship gate | local | all relevant verification skills |
+| `product-release-notes` | Version-specific release narrative and upgrade communication | local (experimental) | `release-check`, `product-readme`, `data-migration` |
 | `change-impact-analysis` | Blast radius of a proposed change | local (experimental) | `solution-architecture`, `data-migration` |
 | `data-storage-review` | Durable data health, growth, retention, recovery | local (experimental) | `data-migration`, `performance-review` |
 | `data-migration` | Safe persisted schema/format transitions | local (experimental) | `testing`, `release-check` |
@@ -169,21 +170,25 @@ execution history.<br>
 **Handoff:** `design-system`, `figma-to-code`, `design-code`, or
 `solution-architecture` once the factual reference is ready.
 
-### `readme-architect`
+### `product-readme`
 
-**Path:** [`skills/readme-architect/SKILL.md`](skills/readme-architect/SKILL.md)<br>
-**Origin:** local; [source note](skills/readme-architect/SOURCE.md)<br>
+**Path:** [`skills/product-readme/SKILL.md`](skills/product-readme/SKILL.md)<br>
+**Origin:** local; [source note](skills/product-readme/SOURCE.md)<br>
 **Status:** experimental; `PROPOSE` routing<br>
-**Owns:** adaptive root README architecture, authoring, auditing, and
-synchronization grounded in repository evidence.<br>
-**Use when:** a project README needs creation, substantial restructuring,
-README-specific audit, or synchronization with the current repository.<br>
-**Produces:** a project-fit README or audit with verified commands, links,
-claims, entry-point badges when useful, accessible media, synchronization
-triggers, section choices, and unresolved facts.<br>
+**Owns:** repository README presentation, onboarding, auditing, and
+synchronization grounded in current project evidence.<br>
+**Use when:** a repository README needs creation, substantial editorial
+restructuring as a product entry point, README-specific audit, or synchronization
+with the current project.<br>
+**Produces:** a project-fit README or audit with a clear first-use path,
+verified commands and release claims, useful badges, privacy-checked accessible
+media, documentation routes, and observed verification. Local wide/narrow
+rendering is checked when tools permit; it is not proof of publication.<br>
 **Do not use it for:** isolated typo, spelling, badge, or link fixes; general
 documentation, agent instructions, contribution/security guides, API reference,
-or docs sites; product changes made to justify README claims.<br>
+or docs sites; isolated image-path fixes or translation alone; landing-page
+implementation, application UI design, security remediation, or reusable
+artifact-template packaging; product changes made to justify README claims.<br>
 **Handoff:** `codebase-explorer` for repository understanding;
 `project-knowledge` for durable recurring internal facts. Related:
 `project-audit` for broad technical health review.
@@ -654,7 +659,18 @@ or project-required and external sharing is authorized.
 **Use when:** implementation and focused reviews are complete and the change may be ready to merge/deploy/release.  
 **Produces:** `SHIP`, `SHIP WITH KNOWN RISKS`, or `NO-SHIP`, backed by checks actually run or authoritatively observed.  
 **Take from it:** final evidence aggregation and release gating.  
-**Do not use it to:** redo architecture, design, implementation, or pretend unavailable checks passed.
+**Do not use it to:** redo architecture, design, implementation, pretend unavailable checks passed, or write editorial release notes (use `product-release-notes`).
+
+### `product-release-notes`
+
+**Path:** [`skills/product-release-notes/SKILL.md`](skills/product-release-notes/SKILL.md)<br>
+**Origin:** local adaptation of user-supplied personal skill; [source note](skills/product-release-notes/SOURCE.md)<br>
+**Status:** experimental; `PROPOSE` routing<br>
+**Owns:** editorial release narrative and user upgrade communication for a specific software version.<br>
+**Use when:** a version needs release notes, a release announcement, a GitHub release description, or a substantial editorial rewrite.<br>
+**Produces:** source-grounded notes with user outcomes, upgrade actions, compatibility and known limits, verified links, observed checks, and explicit publication status.<br>
+**Do not use it for:** README onboarding (`product-readme`), ship/no-ship verification (`release-check`), migration design/execution (`data-migration`), routine changelog upkeep, isolated fixes, translation alone, product fixes, packaging/signing, or release-pipeline execution. Preparing text does not authorize publication, tag movement, or asset changes.<br>
+**Handoff:** `product-readme` for product overview; `release-check` for requested readiness verification; `data-migration` for missing upgrade/compatibility contracts.
 
 ### `deprecation-lifecycle`
 

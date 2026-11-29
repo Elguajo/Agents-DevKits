@@ -34,7 +34,7 @@ safety checks, or higher-precedence project instructions.
 | `journey-mapping` | Map a cross-touchpoint user/service scenario to prioritize decisions | Research design → `ux-research`; committed behavior → `product-spec` |
 | `codebase-explorer` | Explain how the relevant existing code works | Future design → `solution-architecture`; defects → `debugging` |
 | `project-knowledge` | Maintain a concise, source-grounded project-specific reference | Project-local facts → owning specialist; one-time exploration → `codebase-explorer` |
-| `readme-architect` | Adaptive root README architecture, authoring, audit, and sync from repository evidence | General docs stay direct; repository understanding → `codebase-explorer`; recurring internal facts → `project-knowledge` |
+| `product-readme` | Repository README presentation, onboarding, audit, and sync from project evidence | General docs stay direct; repository understanding → `codebase-explorer`; recurring internal facts → `project-knowledge` |
 | `roadmap-status` | Present canonical project progress as a user-selected basic or detailed checkbox roadmap | Missing status → `project-knowledge`; new plan → `solution-architecture`; risk discovery → `project-audit` |
 | `progressive-context-change-adoption` | Reconcile new evidence into canonical durable state for an active PCK project | Discovery → `project-audit`; material decision → `product-spec` / `solution-architecture`; execution stays in PCK |
 | `project-state-change-adoption` | Reconcile new evidence into a non-PCK project's declared durable planning state | PCK → `progressive-context-change-adoption`; discovery → `project-audit`; material decision → `product-spec` / `solution-architecture` |
@@ -81,6 +81,7 @@ safety checks, or higher-precedence project instructions.
 | `privacy-review` | Whether personal data should be collected, how far it travels, how long it is kept | Attack path → `security-review`; storage health → `data-storage-review` |
 | `api-integration-review` | The consumed contract of an API the project does not control | Failure semantics → `reliability-review`; credentials → `security-review` |
 | `release-check` | Final evidence-based ship/no-ship gate | Material defect → hand back to owning skill |
+| `product-release-notes` | Editorial release narrative and user upgrade communication for a specific version | Overview → `product-readme`; readiness → `release-check`; migration design → `data-migration`; release engineering stays project-owned |
 | `change-impact-analysis` | Map what a proposed change can affect before an approach is chosen | Approach → `solution-architecture`; persisted transition → `data-migration` |
 | `data-storage-review` | Durable data health at rest and in normal read/write use | Format transition → `data-migration`; measured slowness → `performance-review` |
 | `data-migration` | Transition between persisted schemas, formats, and versions | Storage health → `data-storage-review`; ship decision → `release-check` |
@@ -167,40 +168,81 @@ when facts recur across tasks. `codebase-explorer` maps the smallest relevant
 area for the current task and should not create persistent documentation merely
 because it inspected files.
 
-### `readme-architect` vs direct documentation edits
+### `product-readme` vs direct documentation edits
 
 Substantial README creation, rebuilding, auditing, or synchronization belongs
-to `readme-architect`. A typo, wording change, one-line link repair, badge
+to `product-readme`. A typo, wording change, one-line link repair, badge
 replacement, or other isolated README fix is direct documentation work.
 Selecting a compact, evidence-backed badge row is part of substantial README
 architecture; adding or replacing one existing badge is not.
 Choosing an evidence-bearing visual and its text alternative is part of a
 substantial README rebuild or audit; an isolated image-path repair stays direct.
-Generic `task.documentation` alone does not select `readme-architect`.
+Generic `task.documentation` alone does not select `product-readme`.
+Translation alone also stays direct; a substantial localized README rebuild
+belongs here only when its reader journey or information architecture changes.
 
-### `readme-architect` vs `codebase-explorer`
+### `product-readme` vs `codebase-explorer`
 
-`codebase-explorer` explains how the repository works. `readme-architect`
+`codebase-explorer` explains how the repository works. `product-readme`
 consumes the necessary repository understanding to produce or audit the README.
 If the user only wants an explanation, do not create a README artifact.
 
-### `readme-architect` vs `project-knowledge`
+### `product-readme` vs `project-knowledge`
 
 `project-knowledge` owns durable internal references of recurring verified
-facts. `readme-architect` owns the human-facing repository entry point. The
+facts. `product-readme` owns the human-facing repository entry point. The
 README must not become an internal agent knowledge pack.
 
-### `readme-architect` vs `project-audit`
+### `product-readme` vs `project-audit`
 
 README-specific accuracy, usability, and information-architecture audits
-belong to `readme-architect`; broad technical or project-health audits belong
+belong to `product-readme`; broad technical or project-health audits belong
 to `project-audit`.
 
-### `readme-architect` vs companion documentation
+### `product-readme` vs companion documentation
 
 `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `SECURITY.md`, API and architecture
 documentation, and docs sites retain their separate owners. The README may
 link to them but does not absorb their content.
+
+### `product-readme` vs product and artifact implementation
+
+README presentation documents actual behavior. It does not implement landing
+pages or application UI, remediate security defects, or package reusable
+artifact templates. Refer implementation work to its owner rather than making
+the product match desired README claims. Authentic screenshots are evidence;
+generated concepts must not be presented as application captures. A local
+preview is not evidence of GitHub rendering, release publication, or deployment.
+
+### `product-release-notes` vs `product-readme`
+
+`product-readme` explains the product and first-use path. `product-release-notes`
+explains a specific version relative to its previous published baseline,
+including upgrade actions and limits. Shared editorial techniques do not merge
+these artifact owners. A release description request does not trigger README work.
+
+### `product-release-notes` vs `release-check`
+
+`release-check` owns final readiness verification and the ship/no-ship verdict.
+`product-release-notes` summarizes attributable release evidence without rerunning
+product tests or implying readiness. Select both only when both editorial notes
+and readiness verification are requested; the word release alone selects neither.
+
+### `product-release-notes` vs `data-migration` and product implementation
+
+Release notes communicate established upgrade and compatibility contracts.
+Designing or executing a persisted transition remains with `data-migration`;
+fixing product defects remains with `debugging` or the implementation owner.
+Do not make product changes to justify desired announcement claims.
+
+### `product-release-notes` vs direct documentation and release engineering
+
+Routine chronological changelog upkeep, isolated typo/link fixes, and translation
+alone stay direct. Substantial version-specific editorial narratives belong to
+`product-release-notes`. Building/signing packages, publishing releases, changing
+assets, and moving tags belong to the declared release process. Notes preparation
+grants no publication authority. An explicitly authorized published-text edit
+must preserve metadata/assets and be verified by fetching the result.
 
 ### `roadmap-status` vs `project-knowledge` vs `solution-architecture` vs `project-audit`
 

@@ -16,6 +16,7 @@ Own **final readiness verification**. This is a gate, not another design or impl
 - The feature is still being designed or implemented.
 - A focused review has not yet been done where clearly required.
 - The user only wants one specific test; use the relevant testing/review skill directly.
+- The task is editorial release notes or upgrade communication; use `product-release-notes` unless readiness verification is also requested.
 
 ## Workflow
 1. Read project-defined completion criteria first (`AGENTS.md`, `CLAUDE.md`, `agents-devkits.yaml` when present, quality-constraint document, CI config, package scripts, contributing docs).
@@ -57,6 +58,10 @@ Load only the reference that matches the release in front of you.
 - If a quality contract exists, do not treat a changed threshold, suppression,
   skipped test, or exception as neutral evidence; require its declared approval
   and ownership.
+
+## Handoffs
+
+- Version-specific release narrative and user upgrade communication → `product-release-notes`; a readiness verdict does not authorize publication.
 
 ## Output contract
 Return:

@@ -7,7 +7,8 @@ scenarios:
       depth: DIRECT
       selected: []
       skipped:
-        - readme-architect
+        - product-readme
+        - product-release-notes
         - product-spec
         - solution-architecture
         - security-review
@@ -20,7 +21,7 @@ scenarios:
       depth: DIRECT
       selected: []
       skipped:
-        - readme-architect
+        - product-readme
       required_capabilities: []
       evidence: []
   - id: readme-image-path-repair
@@ -30,19 +31,19 @@ scenarios:
       depth: DIRECT
       selected: []
       skipped:
-        - readme-architect
+        - product-readme
       required_capabilities: []
       evidence: []
-  - id: adaptive-readme-authoring
+  - id: product-readme-authoring
     facts:
       - task.readme_authoring
     expected:
       depth: FOCUSED
       selected:
-        - readme-architect
+        - product-readme
       routing:
         propose:
-          - readme-architect
+          - product-readme
       skipped:
         - project-audit
         - project-knowledge
@@ -55,6 +56,61 @@ scenarios:
       handoffs:
         - codebase-explorer
         - project-knowledge
+  - id: product-release-notes-authoring
+    facts:
+      - task.documentation
+      - task.release_notes_authoring
+    expected:
+      depth: FOCUSED
+      selected:
+        - product-release-notes
+      routing:
+        propose:
+          - product-release-notes
+      skipped:
+        - release-check
+        - product-readme
+        - data-migration
+      required_capabilities:
+        - repository
+      evidence:
+        - configuration
+        - expert-review
+      handoffs:
+        - product-readme
+        - release-check
+        - data-migration
+  - id: release-notes-typo-or-changelog-maintenance
+    facts:
+      - task.documentation
+    expected:
+      depth: DIRECT
+      selected: []
+      skipped:
+        - product-release-notes
+        - release-check
+      required_capabilities: []
+      evidence: []
+  - id: release-notes-with-explicit-readiness-check
+    facts:
+      - task.release_notes_authoring
+      - task.release
+    expected:
+      depth: FOCUSED
+      selected:
+        - product-release-notes
+        - release-check
+      routing:
+        propose:
+          - product-release-notes
+        auto:
+          - release-check
+      required_capabilities:
+        - repository
+      evidence:
+        - configuration
+        - expert-review
+        - release
   - id: explicit-minimality-review
     facts:
       - task.minimality_review
@@ -111,7 +167,7 @@ scenarios:
       depth: DIRECT
       selected: []
       skipped:
-        - readme-architect
+        - product-readme
         - code-review
         - solution-architecture
       required_capabilities: []

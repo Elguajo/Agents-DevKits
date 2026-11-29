@@ -37,6 +37,7 @@ Change persisted data safely across old and new versions without silent loss, co
 - Coverage against representative legacy data → `testing`.
 - Interrupted or duplicated migration semantics → `reliability-review`.
 - Ship decision → `release-check`.
+- Communicating an established migration/compatibility contract in release notes → `product-release-notes`.
 
 ## Output
 Migration plan, invariants, compatibility matrix, failure/rollback strategy, tests, and unresolved risks.
